@@ -198,10 +198,10 @@
       datos: [['Material', 'Vidrio'], ['¿Se calienta?', 'Con cuidado, nunca a la llama'], ['Diámetro', '8 cm']],
       tambien: ['med'],
       anchoFicha: .55,
-      dibujo: function (p) { return LAB.vidrioRelojDisolucion(p, { x: 0, y: 0 }); },
+      dibujo: function (p) { return K.vidrioReloj(p, {}); },
       enUso: function (p) {
         LAB.balanzaDisolucion(p, { x: 0, y: 0, lectura: 2.5 });
-        LAB.vidrioRelojDisolucion(p, { x: 0, y: -133, soluto: 2.5 });
+        K.vidrioReloj(t(p, 0, -133), { soluto: 2.5 });
       },
       notaUso: 'Sobre la balanza, después de pulsar Tara'
     },
@@ -310,14 +310,13 @@
       cuidado: 'Si llenas el papel hasta arriba, el líquido se escapa por el borde sin filtrar.',
       datos: [['Material', 'Vidrio o plástico'], ['¿Se calienta?', 'No'], ['Diámetro', '7,5 cm']],
       tambien: ['tras'],
-      dibujo: function (p) { LAB.embudoDisolucion(p, { x: 0, y: 0 }); K.papelFiltro(t(p, 0, -6), { w: 47, h: 48 }); },
+      dibujo: function (p) { return K.embudo(p, { papel: true }); },
       enUso: function (p) {
         K.soporteBureta(t(p, -150, 0), { alto: 640 });
-        K.aro(t(p, -150, -320), { parte: 'atras', r: 40 });
-        LAB.embudoDisolucion(p, { x: -40, y: -280 });
-        K.papelFiltro(t(p, -40, -286), { w: 47, h: 48 });
-        K.aro(t(p, -150, -320), { parte: 'delante', r: 40 });
-        K.erlen(t(p, -26, 0), { V: 30 });
+        K.aro(t(p, -150, -330), { parte: 'atras', r: 56 });
+        K.embudo(t(p, -24, -233), { papel: true });
+        K.aro(t(p, -150, -330), { parte: 'delante', r: 56 });
+        K.erlen(t(p, -12, 0), { V: 30 });
       },
       notaUso: 'La punta del embudo toca la pared del matraz'
     },
@@ -452,7 +451,7 @@
       dibujo: function (p) { return LAB.espatulaDisolucion(p, { x: 0, y: 0 }); },
       enUso: function (p) {
         LAB.balanzaDisolucion(p, { x: 0, y: 0, lectura: 1.84 });
-        LAB.vidrioRelojDisolucion(p, { x: 0, y: -133, soluto: 1.8 });
+        K.vidrioReloj(t(p, 0, -133), { soluto: 1.8 });
         LAB.espatulaDisolucion(p, { x: -40, y: -190, giro: -14, carga: 10 });
       },
       notaUso: 'Se añade el sólido dando golpecitos'
@@ -545,9 +544,7 @@
       cuidado: 'Tus reflejos tardan unas décimas de segundo: el error real es mucho mayor que 0,01 s.',
       datos: [['Mide', 'Tiempo (s)'], ['Muestra', '0,01 s'], ['Error real', 'unos 0,2 s (tus reflejos)']],
       dibujo: function (p) {
-        var q = K.crono(p, { x: 0, y: .001, t: '12.47', rotulo: 'TIEMPO' });
-        [].forEach.call(q.querySelectorAll('text'), function (e) { if (e.textContent === 'min : s') e.textContent = 'segundos'; });
-        return q;
+        return K.cronometro(p, { t: '12,47' });
       }
     },
     dinamometro: {
@@ -584,6 +581,7 @@
         var q = LAB.polimetroOhm(p, { x: 0, y: 0, modo: 'V20', lectura: '4.52' });
         // su sombra de contacto se dibujó a la altura de la encimera del banco
         [].forEach.call(q.querySelectorAll('ellipse'), function (e) { if (+e.getAttribute('cy') > 500) e.remove(); });
+        [].forEach.call(q.querySelectorAll('[filter="url(#ohMuro)"]'), function (e) { e.remove(); });
         return q;
       }
     },
@@ -595,7 +593,7 @@
       uso: ['Póntelas antes de empezar y no te las quites hasta recoger.', 'Ajusta la cinta para que no se muevan.', 'Si llevas gafas graduadas, ponte las de seguridad encima.'],
       cuidado: 'En la frente no protegen. Si te entra algo en un ojo, lávalo con agua durante 15 minutos.',
       datos: [['Material', 'Policarbonato'], ['Protege', 'Los ojos'], ['Cuándo', 'Siempre en el laboratorio']],
-      dibujo: function (p) { return K.gafas(p, 0, 0, {}); }
+      dibujo: function (p) { return K.gafasSeguridad(p, {}); }
     },
     guantes: {
       cat: 'seg', nom: 'Guantes de nitrilo', corto: 'Guantes', sub: 'Desechables',

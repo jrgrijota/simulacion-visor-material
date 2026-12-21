@@ -69,198 +69,23 @@
   /* ── Matraz de fondo redondo de 250 mL ─────────────────────────────
      Bola de Ø 85 mm y cuello de Ø 30 × 60 mm, apoyado en su aro de corcho.
      Origen: centro de la base del aro (o del punto de apoyo, sin aro). */
-  K.matrazRedondo = function (p, o) {
-    o = o || {}; var gg = g(p), R = 85, rc = 15, hc = 120, aro = o.aro !== false, yA = aro ? -22 : 0;
-    var cy = yA - R, yTop = cy - R - hc + 14, a = Math.asin(rc / R), yJ = cy - R * Math.cos(a);
-    sombraMesa(gg, aro ? 120 : 60);
-    if (aro) {   // aro de corcho Ø 80 mm, 22 mm de alto: mitad de atrás
-      el('ellipse', { cx: 0, cy: -16, rx: 62, ry: 12, fill: '#7e5226' }, gg);
-    }
-    var perfil = 'M' + (-rc) + ' ' + yTop + ' L' + (-rc) + ' ' + yJ + ' A' + R + ' ' + R + ' 0 1 0 ' + rc + ' ' + yJ + ' L' + rc + ' ' + yTop;
-    el('path', { d: perfil + ' Z', fill: '#f6fafc', opacity: .4 }, gg);
-    if (o.liquido) {   // fracción de la bola llena (0-1)
-      var h = 2 * R * Math.min(.92, o.liquido), yl = cy + R - h, xl = Math.sqrt(Math.max(0, R * R - (yl - cy) * (yl - cy))) - 2;
-      var cp = el('clipPath', { id: 'yClipBola' + (++K._nV2 || (K._nV2 = 1)) }, el('defs', {}, gg));
-      el('circle', { cx: 0, cy: cy, r: R - 2 }, cp);
-      el('rect', { x: -R, y: yl, width: 2 * R, height: h, fill: 'url(#' + (o.color || 'yAgua') + ')', 'clip-path': 'url(#' + cp.id + ')' }, gg);
-      el('ellipse', { cx: 0, cy: yl, rx: xl, ry: xl * .16, fill: '#d9ecfa', opacity: .7, stroke: '#4a7ea8', 'stroke-width': .8 }, gg);
-    }
-    el('path', { d: perfil, fill: 'none', stroke: BORDE, 'stroke-width': 1.2 }, gg);
-    el('circle', { cx: 0, cy: cy, r: R, fill: 'url(#yBola)' }, gg);
-    el('rect', { x: -rc, y: yTop, width: 2 * rc, height: yJ - yTop, fill: 'url(#yVidrio)' }, gg);
-    boca(gg, 0, yTop, rc);
-    brillo(gg, 'M' + (-R * .62) + ' ' + (cy - R * .45) + ' A' + R * .8 + ' ' + R * .8 + ' 0 0 1 ' + (-R * .1) + ' ' + (cy - R * .78), 4.5, .8);
-    brillo(gg, 'M' + (R * .7) + ' ' + (cy + R * .3) + ' A' + R * .78 + ' ' + R * .78 + ' 0 0 1 ' + (R * .3) + ' ' + (cy + R * .7), 2, .45);
-    el('rect', { x: -rc + 4, y: yTop + 10, width: 3, height: yJ - yTop - 14, rx: 1.5, fill: '#fff', opacity: .8 }, gg);
-    // marca blanca esmaltada con la capacidad
-    txt(gg, 0, cy + 10, '250 mL', { 'font-size': 13, 'font-weight': 700, fill: AZUL, 'text-anchor': 'middle', opacity: .85 });
-    txt(gg, 0, cy + 26, 'NS 29/32', { 'font-size': 9, 'font-weight': 600, fill: AZUL, 'text-anchor': 'middle', opacity: .7 });
-    if (aro) {   // mitad delantera del aro de corcho
-      el('path', { d: 'M-62 -16 A62 12 0 0 0 62 -16 L62 -6 A62 12 0 0 1 -62 -6 Z', fill: 'url(#yCorcho)', stroke: '#6a431c', 'stroke-width': .8 }, gg);
-      el('path', { d: 'M-62 -16 A62 12 0 0 0 62 -16 L62 -6 A62 12 0 0 1 -62 -6 Z', fill: '#000', filter: 'url(#zGrano)', opacity: .7 }, gg);
-      el('path', { d: 'M-56 -12 A58 10 0 0 0 -10 -4', fill: 'none', stroke: '#f0c896', 'stroke-width': 1.6, opacity: .7 }, gg);
-    }
-    gg._cuello = { y: yTop, r: rc }; gg._cy = cy; return gg;
-  };
 
   /* ── Embudo de decantación de 250 mL ───────────────────────────────
      Cuerpo de pera de 90 × 150 mm, tapón de vidrio, llave de PTFE y vástago
      de 80 mm. Origen: punta del vástago. o.fases: de abajo arriba, alturas en px. */
-  K.embudoDecantacion = function (p, o) {
-    o = o || {}; var gg = g(p), yV = -160, yLl = yV - 34, yB = yLl - 26, yT = yB - 300, rT = 14, W = 90;
-    // pera: cuello estrecho arriba, ancho a un tercio, cono hasta el fondo
-    var ext = 'M' + (-rT) + ' ' + (yT + 40) + ' C' + (-rT) + ' ' + (yT + 70) + ' ' + (-W) + ' ' + (yT + 90) + ' ' + (-W) + ' ' + (yT + 150) +
-      ' C' + (-W) + ' ' + (yT + 210) + ' -14 ' + (yB - 20) + ' -7 ' + yB + ' L7 ' + yB + ' C14 ' + (yB - 20) + ' ' + W + ' ' + (yT + 210) + ' ' + W + ' ' + (yT + 150) +
-      ' C' + W + ' ' + (yT + 90) + ' ' + rT + ' ' + (yT + 70) + ' ' + rT + ' ' + (yT + 40) + ' L' + rT + ' ' + yT + ' L' + (-rT) + ' ' + yT + ' Z';
-    var id = 'yClipPera' + (K._nV2 = (K._nV2 || 0) + 1);
-    var cp = el('clipPath', { id: id }, el('defs', {}, gg)); el('path', { d: ext }, cp);
-    el('path', { d: ext, fill: '#f6fafc', opacity: .4 }, gg);
-    var fases = o.fases || [];
-    var y = yB, lg = g(gg, { 'clip-path': 'url(#' + id + ')' });
-    fases.forEach(function (f) {
-      el('rect', { x: -W, y: y - f.h, width: 2 * W, height: f.h, fill: 'url(#' + f.color + ')' }, lg);
-      y -= f.h;
-    });
-    if (fases.length) {   // superficies (interfaces) con su menisco
-      y = yB;
-      fases.forEach(function (f) {
-        y -= f.h;
-        el('line', { x1: -W, y1: y, x2: W, y2: y, stroke: f.color === 'yAceite' ? '#8a6408' : '#2b5a85', 'stroke-width': 1.4, opacity: .7 }, lg);
-      });
-    }
-    el('path', { d: ext, fill: 'none', stroke: BORDE, 'stroke-width': 1.2 }, gg);
-    el('path', { d: ext, fill: 'url(#yVidrio)' }, gg);
-    brillo(gg, 'M' + (-W + 14) + ' ' + (yT + 128) + ' C' + (-W + 12) + ' ' + (yT + 180) + ' -50 ' + (yT + 230) + ' -30 ' + (yT + 260), 4, .8);
-    // vástago bajo la llave, con la punta biselada
-    el('path', { d: 'M-5 ' + yLl + ' L-5 -6 L-2 0 L5 -4 L5 ' + yLl + ' Z', fill: 'url(#yVidrio)', stroke: BORDE, 'stroke-width': .9 }, gg);
-    el('path', { d: 'M-5 ' + yB + ' L-5 ' + yLl + ' M5 ' + yB + ' L5 ' + yLl, stroke: BORDE, 'stroke-width': .9 }, gg);
-    // llave de PTFE: cuerpo de vidrio, macho blanco y mando azul
-    el('rect', { x: -16, y: yLl - 24, width: 32, height: 28, rx: 6, fill: 'url(#yVidrio)', stroke: BORDE, 'stroke-width': 1 }, gg);
-    el('rect', { x: -26, y: yLl - 17, width: 52, height: 14, rx: 3, fill: '#f4f5f2', stroke: '#9aa29c', 'stroke-width': .8 }, gg);
-    var ab = o.abierta;
-    el('rect', { x: 24, y: yLl - 22, width: 12, height: 24, rx: 3, fill: '#2f5fb0', stroke: '#173a78', 'stroke-width': .8 }, gg);
-    el('path', { d: ab ? 'M38 ' + (yLl - 12) + ' l30 0' : 'M38 ' + (yLl - 26) + ' l0 30', stroke: '#2f5fb0', 'stroke-width': 9, 'stroke-linecap': 'round' }, gg);
-    el('path', { d: ab ? 'M40 ' + (yLl - 14) + ' l26 0' : 'M36 ' + (yLl - 24) + ' l0 26', stroke: '#6f9be0', 'stroke-width': 2, 'stroke-linecap': 'round' }, gg);
-    el('rect', { x: -26, y: yLl - 15, width: 50, height: 3, rx: 1.5, fill: '#fff' }, gg);
-    // tapón esmerilado de vidrio (cabeza octogonal)
-    el('path', { d: 'M' + (-rT + 2) + ' ' + yT + ' L' + (-rT + 3) + ' ' + (yT - 16) + ' L' + (rT - 3) + ' ' + (yT - 16) + ' L' + (rT - 2) + ' ' + yT + ' Z', fill: '#e8eef2', stroke: BORDE, 'stroke-width': .9 }, gg);
-    el('path', { d: 'M-20 ' + (yT - 16) + ' L-16 ' + (yT - 30) + ' L16 ' + (yT - 30) + ' L20 ' + (yT - 16) + ' Z', fill: 'url(#yVidrio)', stroke: BORDE, 'stroke-width': 1 }, gg);
-    el('rect', { x: -16, y: yT - 33, width: 32, height: 5, rx: 2, fill: '#f6fafc', stroke: BORDE, 'stroke-width': .9 }, gg);
-    el('rect', { x: -rT + 3, y: yT + 4, width: 2.6, height: 30, rx: 1.3, fill: '#fff', opacity: .8 }, gg);
-    txt(gg, 30, yT + 150, '250 mL', { 'font-size': 12, 'font-weight': 700, fill: AZUL, 'text-anchor': 'middle', opacity: .8 });
-    gg._yB = yB; gg._yT = yT; gg._W = W; return gg;
-  };
 
   /* ── Embudo Büchner sobre kitasato ──────────────────────────────────
      Kitasato de 500 mL (vidrio grueso, Ø 105 × 175 mm, oliva lateral con goma de
      vacío) y Büchner de porcelana de Ø 70 mm con su placa perforada y papel. */
-  K.buchnerKitasato = function (p, o) {
-    o = o || {}; var gg = g(p), R = 105, H = 350, rn = 24, yC = -H + 70, yTop = -H;
-    sombraMesa(gg, 2 * R);
-    var ext = 'M' + (-R) + ' -6 Q' + (-R) + ' 0 ' + (-R + 8) + ' 0 L' + (R - 8) + ' 0 Q' + R + ' 0 ' + R + ' -6 L' + (rn + 2) + ' ' + yC + ' L' + rn + ' ' + yTop + ' L' + (-rn) + ' ' + yTop + ' L' + (-rn - 2) + ' ' + yC + ' Z';
-    el('path', { d: ext, fill: '#f6fafc', opacity: .42 }, gg);
-    if (o.filtrado) {   // líquido filtrado en el fondo, transparente
-      var hf = 46, xf = R - (R - rn) * hf / (H - 70);
-      el('path', { d: 'M' + (-R + 4) + ' -6 L' + (-xf + 4) + ' ' + (-hf) + ' L' + (xf - 4) + ' ' + (-hf) + ' L' + (R - 4) + ' -6 Q' + (R - 4) + ' -3 ' + (R - 10) + ' -3 L' + (-R + 10) + ' -3 Z', fill: 'url(#yAgua)', opacity: .8 }, gg);
-      el('ellipse', { cx: 0, cy: -hf, rx: xf - 4, ry: 6, fill: '#d9ecfa', opacity: .6, stroke: '#4a7ea8', 'stroke-width': .7 }, gg);
-    }
-    el('path', { d: ext, fill: 'url(#yVidrio)', stroke: BORDE, 'stroke-width': 2.2 }, gg);   // pared gruesa
-    el('path', { d: 'M' + (-R + 7) + ' -5 L' + (-rn + 3) + ' ' + (yC + 4), stroke: '#fff', 'stroke-width': 3.5, opacity: .8, 'stroke-linecap': 'round' }, gg);
-    // marcas aproximadas del kitasato
-    [[100, '500'], [180, '400'], [250, '300']].forEach(function (m) {
-      var y = -m[0] * .6, x = R - (R - rn) * (-y) / (H - 70);
-      el('line', { x1: x - 32, y1: y, x2: x - 14, y2: y, stroke: AZUL, 'stroke-width': 1.4, opacity: .7 }, gg);
-    });
-    txt(gg, 0, -40, '500 mL', { 'font-size': 10, 'font-weight': 700, fill: AZUL, 'text-anchor': 'middle', opacity: .8, 'letter-spacing': .6 });
-    // oliva lateral y goma de vacío
-    var yO = yTop + 34;
-    el('path', { d: 'M' + rn + ' ' + (yO - 8) + ' L' + (rn + 54) + ' ' + (yO - 2) + ' L' + (rn + 54) + ' ' + (yO + 8) + ' L' + rn + ' ' + (yO + 8) + ' Z', fill: 'url(#yVidrio)', stroke: BORDE, 'stroke-width': 1 }, gg);
-    el('path', { d: 'M' + (rn + 44) + ' ' + (yO + 3) + ' C' + (rn + 110) + ' ' + (yO + 3) + ' ' + (rn + 120) + ' ' + (yO + 60) + ' ' + (rn + 122) + ' ' + (yO + 140), fill: 'none', stroke: '#08090a', 'stroke-width': 22, 'stroke-linecap': 'round' }, gg);
-    el('path', { d: 'M' + (rn + 44) + ' ' + (yO + 3) + ' C' + (rn + 110) + ' ' + (yO + 3) + ' ' + (rn + 120) + ' ' + (yO + 60) + ' ' + (rn + 122) + ' ' + (yO + 140), fill: 'none', stroke: '#2a2f34', 'stroke-width': 18, 'stroke-linecap': 'round' }, gg);
-    el('path', { d: 'M' + (rn + 46) + ' ' + (yO - 3) + ' C' + (rn + 104) + ' ' + (yO - 3) + ' ' + (rn + 114) + ' ' + (yO + 50) + ' ' + (rn + 116) + ' ' + (yO + 130), fill: 'none', stroke: '#8a939b', 'stroke-width': 2, opacity: .7, 'stroke-linecap': 'round' }, gg);
-    // cono de goma (junta) en la boca
-    var yJ = yTop - 2;
-    el('path', { d: 'M' + (-rn - 6) + ' ' + (yJ - 30) + ' L' + (rn + 6) + ' ' + (yJ - 30) + ' L' + (rn - 2) + ' ' + (yJ + 12) + ' L' + (-rn + 2) + ' ' + (yJ + 12) + ' Z', fill: 'url(#yGomaN)', stroke: '#050607', 'stroke-width': .8 }, gg);
-    el('path', { d: 'M' + (-rn - 2) + ' ' + (yJ - 27) + ' L' + (-rn + 4) + ' ' + (yJ + 8), stroke: '#8a939b', 'stroke-width': 1.6, opacity: .6 }, gg);
-    // vástago del Büchner dentro del kitasato
-    el('rect', { x: -7, y: yJ + 10, width: 14, height: 58, fill: 'url(#zPorcelana)', stroke: '#8f9ba4', 'stroke-width': .8 }, gg);
-    // Büchner: cono corto y cilindro de Ø 70 mm
-    var yb = yJ - 30, Rb = 74, hb = 90, ytb = yb - 26 - hb;
-    el('path', { d: 'M-9 ' + yb + ' L-9 ' + (yb - 6) + ' Q' + (-Rb) + ' ' + (yb - 10) + ' ' + (-Rb) + ' ' + (yb - 26) + ' L' + (-Rb) + ' ' + ytb + ' L' + Rb + ' ' + ytb + ' L' + Rb + ' ' + (yb - 26) + ' Q' + Rb + ' ' + (yb - 10) + ' 9 ' + (yb - 6) + ' L9 ' + yb + ' Z', fill: 'url(#zPorcelana)', stroke: '#8f9ba4', 'stroke-width': .9 }, gg);
-    el('ellipse', { cx: 0, cy: ytb, rx: Rb, ry: 14, fill: 'url(#zPorcelanaIn)', stroke: '#a8b3bb', 'stroke-width': 1 }, gg);
-    // placa perforada (se ve por la boca) con el papel de filtro y el sólido
-    var cpid = 'yClipBu' + (K._nV2 = (K._nV2 || 0) + 1), cp = el('clipPath', { id: cpid }, el('defs', {}, gg));
-    el('ellipse', { cx: 0, cy: ytb + 3, rx: Rb - 6, ry: 10 }, cp);
-    el('rect', { x: -Rb, y: ytb - 10, width: 2 * Rb, height: 30, fill: o.solido ? '#fbfbf8' : 'url(#yPoros)', opacity: o.solido ? 1 : .45, 'clip-path': 'url(#' + cpid + ')' }, gg);
-    if (o.solido) el('ellipse', { cx: 2, cy: ytb + 4, rx: Rb - 14, ry: 7, fill: '#9cc9ee', stroke: '#4f86b8', 'stroke-width': .6 }, gg);
-    el('path', { d: 'M' + (-Rb + 8) + ' ' + (ytb + 10) + ' L' + (-Rb + 8) + ' ' + (yb - 28), stroke: '#fff', 'stroke-width': 4, opacity: .9, 'stroke-linecap': 'round' }, gg);
-    el('path', { d: 'M' + (Rb - 14) + ' ' + (ytb + 14) + ' L' + (Rb - 14) + ' ' + (yb - 30), stroke: '#8f9ba4', 'stroke-width': 2, opacity: .5, 'stroke-linecap': 'round' }, gg);
-    gg._ytb = ytb; return gg;
-  };
 
   /* ── Refrigerante de Liebig ────────────────────────────────────────
      Camisa de Ø 30 × 250 mm con dos olivas para el agua y tubo interior de Ø 10 mm.
      Dibujado en vertical; origen: extremo de abajo del tubo interior. Para
      montarlo inclinado, rotar el <g>. o.agua: la camisa llena de agua. */
-  K.refrigerante = function (p, o) {
-    o = o || {}; var gg = g(p), L = 500, ri = 10, rj = 30, yB = -60, yT = yB - L, top = yT - 70;
-    // tubo interior (sobresale por los dos lados)
-    el('rect', { x: -ri, y: top, width: 2 * ri, height: -top, fill: 'url(#yVidrio)', stroke: BORDE, 'stroke-width': 1 }, gg);
-    // camisa con los hombros redondeados
-    var cam = 'M' + (-ri) + ' ' + (yT - 12) + ' Q' + (-rj) + ' ' + (yT - 8) + ' ' + (-rj) + ' ' + (yT + 16) + ' L' + (-rj) + ' ' + (yB - 16) + ' Q' + (-rj) + ' ' + (yB + 8) + ' ' + (-ri) + ' ' + (yB + 12) +
-      ' L' + ri + ' ' + (yB + 12) + ' Q' + rj + ' ' + (yB + 8) + ' ' + rj + ' ' + (yB - 16) + ' L' + rj + ' ' + (yT + 16) + ' Q' + rj + ' ' + (yT - 8) + ' ' + ri + ' ' + (yT - 12) + ' Z';
-    el('path', { d: cam, fill: '#f6fafc', opacity: .35 }, gg);
-    if (o.agua) el('path', { d: cam, fill: 'url(#yAgua)', opacity: .55 }, gg);
-    el('rect', { x: -ri, y: yT - 10, width: 2 * ri, height: L + 20, fill: '#f4f9fc', opacity: o.agua ? .7 : .2, stroke: BORDE, 'stroke-width': .8 }, gg);
-    el('path', { d: cam, fill: 'url(#yVidrio)', stroke: BORDE, 'stroke-width': 1.2 }, gg);
-    // olivas de entrada (abajo) y salida (arriba), a la derecha
-    [[yB - 26, 'Entra el agua'], [yT + 26, 'Sale el agua']].forEach(function (q) {
-      var y = q[0];
-      el('path', { d: 'M' + (rj - 1) + ' ' + (y - 7) + ' L' + (rj + 40) + ' ' + (y - 6) + ' l2 -2 l6 0 l0 16 l-6 0 l-2 -2 L' + (rj - 1) + ' ' + (y + 7) + ' Z', fill: 'url(#yVidrio)', stroke: BORDE, 'stroke-width': 1 }, gg);
-      el('line', { x1: rj + 14, y1: y - 6.5, x2: rj + 14, y2: y + 6.5, stroke: BORDE, 'stroke-width': .8 }, gg);
-      el('line', { x1: rj + 26, y1: y - 6.5, x2: rj + 26, y2: y + 6.5, stroke: BORDE, 'stroke-width': .8 }, gg);
-    });
-    // esmerilados de las juntas (bandas blanquecinas)
-    el('rect', { x: -ri - 1, y: top, width: 2 * ri + 2, height: 34, fill: '#e9eef1', opacity: .75 }, gg);
-    el('rect', { x: -ri - 1, y: -34, width: 2 * ri + 2, height: 34, fill: '#e9eef1', opacity: .75 }, gg);
-    el('rect', { x: -rj + 6, y: yT + 20, width: 4, height: L - 40, rx: 2, fill: '#fff', opacity: .85 }, gg);
-    el('rect', { x: -ri + 3, y: top + 40, width: 2.4, height: 40, rx: 1.2, fill: '#fff', opacity: .7 }, gg);
-    gg._yEnt = yB - 26; gg._ySal = yT + 26; gg._top = top; return gg;
-  };
 
   /* ── Cristalizador ─────────────────────────────────────────────────
      Ø 90 × 50 mm, fondo plano y pared recta. o.liquido (px de altura),
      o.cristales: true para cristales de sulfato de cobre en el fondo. */
-  K.cristalizador = function (p, o) {
-    o = o || {}; var gg = g(p), R = 90, H = 100, ry = 16;
-    sombraMesa(gg, 2 * R);
-    el('ellipse', { cx: 0, cy: -H, rx: R, ry: ry, fill: '#f6fafc', opacity: .3 }, gg);
-    var ext = 'M' + (-R) + ' ' + (-H) + ' L' + (-R) + ' -6 Q' + (-R) + ' 0 ' + (-R + 8) + ' 0 L' + (R - 8) + ' 0 Q' + R + ' 0 ' + R + ' -6 L' + R + ' ' + (-H) + ' A' + R + ' ' + ry + ' 0 0 1 ' + (-R) + ' ' + (-H) + ' Z';
-    el('path', { d: ext, fill: '#f6fafc', opacity: .4 }, gg);
-    // fondo visto por la boca
-    el('ellipse', { cx: 0, cy: -8, rx: R - 4, ry: ry - 3, fill: '#e9f1f6', opacity: .55, stroke: '#9fb3c2', 'stroke-width': .6 }, gg);
-    if (o.liquido) {
-      var yl = -o.liquido;
-      el('path', { d: 'M' + (-R + 2) + ' ' + yl + ' L' + (-R + 2) + ' -6 Q' + (-R + 2) + ' -2 ' + (-R + 9) + ' -2 L' + (R - 9) + ' -2 Q' + (R - 2) + ' -2 ' + (R - 2) + ' -6 L' + (R - 2) + ' ' + yl + ' Z', fill: 'url(#' + (o.color || 'yCobre') + ')', opacity: .6 }, gg);
-      el('ellipse', { cx: 0, cy: yl, rx: R - 2, ry: ry - 2, fill: o.color === 'yAgua' ? '#cfe6f7' : '#8fc3ee', opacity: .55, stroke: '#2d6fa8', 'stroke-width': .8 }, gg);
-    }
-    if (o.cristales) {   // prismas azules de CuSO4·5H2O en el fondo
-      var cr = g(gg), sem = 7;
-      var rnd = function () { sem = (sem * 9301 + 49297) % 233280; return sem / 233280; };
-      for (var i = 0; i < 16; i++) {
-        var x = -66 + rnd() * 132, y = -10 + (rnd() - .5) * 14, s = 6 + rnd() * 9, a = (rnd() - .5) * 50;
-        var c = g(cr, { transform: 'translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ') rotate(' + a.toFixed(0) + ')' });
-        el('path', { d: 'M' + (-s) + ' 0 L' + (-s * .6) + ' ' + (-s * .9) + ' L' + (s * .7) + ' ' + (-s * .8) + ' L' + s + ' 0 Z', fill: '#1f6fd0', stroke: '#0d3f86', 'stroke-width': .7 }, c);
-        el('path', { d: 'M' + (-s * .6) + ' ' + (-s * .9) + ' L' + (s * .7) + ' ' + (-s * .8) + ' L' + (s * .1) + ' ' + (-s * .3) + ' Z', fill: '#7fc0ff', opacity: .9 }, c);
-      }
-    }
-    el('path', { d: ext, fill: 'url(#yVidrio)', stroke: BORDE, 'stroke-width': 1.2 }, gg);
-    el('ellipse', { cx: 0, cy: -H, rx: R, ry: ry, fill: 'none', stroke: BORDE, 'stroke-width': 1.3 }, gg);
-    el('ellipse', { cx: 0, cy: -H, rx: R - 3, ry: ry - 2.4, fill: 'none', stroke: '#fff', 'stroke-width': 1, opacity: .7 }, gg);
-    el('rect', { x: -R + 8, y: -H + 14, width: 4, height: H - 26, rx: 2, fill: '#fff', opacity: .85 }, gg);
-    el('rect', { x: R - 16, y: -H + 18, width: 2.2, height: H - 34, rx: 1.1, fill: '#fff', opacity: .45 }, gg);
-    return gg;
-  };
 
   /* ── Aro con nuez ──────────────────────────────────────────────────
      Aro de hierro de Ø 100 mm unido por un vástago a una nuez con tornillo.
@@ -292,76 +117,9 @@
   /* ── Gradilla de madera para 6 tubos ───────────────────────────────
      240 × 75 mm de planta y 110 mm de alto: tablero de agujeros de Ø 20 mm,
      tablero de apoyo y laterales. o.tubos: hasta 6 colores (null = vacío). */
-  K.gradilla = function (p, o) {
-    o = o || {}; var gg = g(p), W = 240, H = 220, n = 6, yA = -H + 30, paso = 2 * W / (n + .4), x0 = -W + paso * .7;
-    sombraMesa(gg, 2 * W, .2);
-    var listón = function (y, h, op) {
-      el('rect', { x: -W, y: y, width: 2 * W, height: h, rx: 3, fill: 'url(#zHaya)', stroke: '#6e4519', 'stroke-width': .9 }, gg);
-      el('rect', { x: -W, y: y, width: 2 * W, height: h, rx: 3, fill: '#000', filter: 'url(#zVeta)', opacity: op || .8 }, gg);
-      el('line', { x1: -W + 4, y1: y + 1.6, x2: W - 4, y2: y + 1.6, stroke: '#ffe8c2', 'stroke-width': 1.4, opacity: .75 }, gg);
-    };
-    // laterales
-    [-W, W - 22].forEach(function (x) {
-      el('rect', { x: x, y: -H, width: 22, height: H, rx: 3, fill: 'url(#zHayaH)', stroke: '#6e4519', 'stroke-width': .9 }, gg);
-      el('rect', { x: x, y: -H, width: 22, height: H, rx: 3, fill: '#000', filter: 'url(#zVeta)', opacity: .7 }, gg);
-    });
-    // tablero de abajo (con la huella de los tubos)
-    listón(-24, 24);
-    // tubos (detrás del tablero de arriba)
-    var tubos = o.tubos || [];
-    for (var i = 0; i < n; i++) {
-      var x = x0 + i * paso, c = tubos[i];
-      if (c === undefined || c === null) continue;
-      var t = g(gg, { transform: 'translate(' + x + ',-26)' });
-      K.tuboEnsayo(t, { liquido: c ? 4 + (i % 3) * 1.5 : 0, color: c || undefined });
-    }
-    // tablero de arriba con los agujeros (vistos algo desde arriba)
-    el('rect', { x: -W + 4, y: yA - 18, width: 2 * W - 8, height: 18, fill: '#c9944f' }, gg);
-    el('rect', { x: -W + 4, y: yA - 18, width: 2 * W - 8, height: 18, fill: '#000', filter: 'url(#zVeta)', opacity: .5 }, gg);
-    for (i = 0; i < n; i++) {
-      x = x0 + i * paso; c = tubos[i];
-      el('ellipse', { cx: x, cy: yA - 9, rx: 21, ry: 6, fill: c === undefined || c === null ? '#3a2410' : '#5a3814' }, gg);
-    }
-    listón(yA, 26);
-    // los tubos asoman por delante del tablero de arriba
-    for (i = 0; i < n; i++) {
-      x = x0 + i * paso; c = tubos[i];
-      if (c === undefined || c === null) continue;
-      var vis = g(gg);
-      var cpid = 'yClipGr' + (K._nV2 = (K._nV2 || 0) + 1), cp = el('clipPath', { id: cpid }, el('defs', {}, gg));
-      el('rect', { x: x - 30, y: -400, width: 60, height: 400 + yA - 9 }, cp);
-      var t2 = g(vis, { 'clip-path': 'url(#' + cpid + ')' });
-      K.tuboEnsayo(g(t2, { transform: 'translate(' + x + ',-26)' }), { liquido: c ? 4 + (i % 3) * 1.5 : 0, color: c || undefined });
-    }
-    return gg;
-  };
 
   /* ── Mortero de porcelana con su mano ──────────────────────────────
      Ø 100 mm, 55 mm de alto, con pico; esmaltado por fuera y áspero por dentro. */
-  K.mortero = function (p, o) {
-    o = o || {}; var gg = g(p), R = 100, h = 110, ry = 17, rb = 48;
-    sombraMesa(gg, 120);
-    el('path', { d: 'M' + (-rb) + ' 0 L' + (-rb + 3) + ' -10 L' + (rb - 3) + ' -10 L' + rb + ' 0 Z', fill: 'url(#zPorcelana)', stroke: '#8f9ba4', 'stroke-width': .8 }, gg);
-    var ext = 'M' + (-R) + ' ' + (-h) + ' C' + (-R + 2) + ' -40 ' + (-rb - 14) + ' -10 ' + (-rb + 4) + ' -10 L' + (rb - 4) + ' -10 C' + (rb + 14) + ' -10 ' + (R - 2) + ' -40 ' + R + ' ' + (-h) + ' Z';
-    el('path', { d: ext, fill: 'url(#zPorcelana)', stroke: '#8f9ba4', 'stroke-width': .9 }, gg);
-    // interior áspero (sin esmaltar)
-    el('ellipse', { cx: 0, cy: -h, rx: R, ry: ry, fill: 'url(#zBizcocho)', stroke: '#a8b3bb', 'stroke-width': 1 }, gg);
-    el('ellipse', { cx: 0, cy: -h, rx: R, ry: ry, fill: '#000', filter: 'url(#yRugoso)', opacity: .8 }, gg);
-    el('ellipse', { cx: 6, cy: -h + 4, rx: R - 22, ry: ry - 6, fill: '#8f8676', opacity: .35 }, gg);
-    el('ellipse', { cx: 0, cy: -h, rx: R - 1, ry: ry - .6, fill: 'none', stroke: '#fbfcfd', 'stroke-width': 3 }, gg);
-    // pico
-    el('path', { d: 'M' + (R - 4) + ' ' + (-h - 4) + ' Q' + (R + 14) + ' ' + (-h - 4) + ' ' + (R + 16) + ' ' + (-h + 1) + ' Q' + (R + 8) + ' ' + (-h + 6) + ' ' + (R - 4) + ' ' + (-h + 7), fill: '#f4f6f7', stroke: '#8f9ba4', 'stroke-width': .8 }, gg);
-    brillo(gg, 'M' + (-R + 10) + ' ' + (-h + 14) + ' C' + (-R + 12) + ' -44 ' + (-rb - 8) + ' -18 ' + (-rb + 6) + ' -15', 3.4, .9);
-    // mano (pistilo) apoyada dentro, inclinada
-    var m = g(gg, { transform: 'translate(-12,' + (-h + 4) + ') rotate(28)' });
-    el('path', { d: 'M-10 -200 Q-12 -208 0 -210 Q12 -208 10 -200 L14 -40 Q24 -18 20 -2 Q10 10 0 10 Q-10 10 -20 -2 Q-24 -18 -14 -40 Z', fill: 'url(#zPorcelana)', stroke: '#8f9ba4', 'stroke-width': .9 }, m);
-    el('path', { d: 'M-18 -8 Q-10 6 0 7 Q10 6 18 -8', fill: 'url(#zBizcocho)', opacity: .9 }, m);
-    brillo(m, 'M-6 -196 L-8 -46', 2.6, .9);
-    // la mano tapa el borde de delante: repinta el borde delantero
-    el('path', { d: 'M' + (-R) + ' ' + (-h) + ' A' + R + ' ' + ry + ' 0 0 0 ' + R + ' ' + (-h), fill: 'none', stroke: '#fbfcfd', 'stroke-width': 3.4 }, gg);
-    el('path', { d: 'M' + (-R) + ' ' + (-h) + ' A' + R + ' ' + ry + ' 0 0 0 ' + R + ' ' + (-h), fill: 'none', stroke: '#8f9ba4', 'stroke-width': .9, transform: 'translate(0,1.6)' }, gg);
-    return gg;
-  };
 
   /* ── Escobillón ────────────────────────────────────────────────────
      Mango de alambre trenzado de 170 mm con anilla y cepillo de 80 mm con

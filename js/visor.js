@@ -14,7 +14,7 @@
 
   // Degradados comunes (un solo <defs> para todos los SVG de la página)
   var D = document.createElementNS(NS, 'svg'); D.setAttribute('style', 'position:absolute;width:0;height:0'); D.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(D); K.defs(D); K.defsVal(D); K.defsVisor(D); K.defsCalor(D); K.defsVisor2(D);
+  document.body.appendChild(D); K.defs(D); K.defsVal(D); K.defsVisor(D); K.defsCalor(D); K.defsVisor2(D); K.defsVisor3(D); K.defsVisor4(D); LAB.ohmDefs(D);
   if (LAB.ohmDefs) LAB.ohmDefs(D);
 
   var est = { cat: 'calor', sel: null, vista: 'pieza', modo: 'estante' };
@@ -224,7 +224,9 @@
     mesa(s, W, H, yM);
     var nota = null;
     if (est.vista === 'uso') {
-      colocar(s, d.enUso, W / 2, yM + 2, W - 40, H - 34);
+      var cu = colocar(s, d.enUso, W / 2, yM + 2, W - 40, H - 34);
+      // un montaje ancho y bajo no debe meterse debajo de las pestañas Pieza | En uso
+      if (cu._bb.y < 48 && cu._bb.x < 150) { cu.remove(); colocar(s, d.enUso, W / 2, yM + 2, W - 40, H - 68); }
       nota = d.notaUso;
     } else if (d.llamas) {
       s.innerHTML = ''; mesa(s, W, H, H - 54);

@@ -29,10 +29,12 @@ Forma parte de [simulaciencia.es](https://simulaciencia.es). Por ahora solo est�
 
 - `js/datos.js`: estantes y fichas de las 45 piezas.
 - `js/visor.js`: el visor (estantes, ficha, comparación, prueba, buscador).
-- `js/kit-visor.js` y `js/kit-visor-2.js`: piezas dibujadas para el visor (mechero, trípode, rejilla, cápsula,
-  crisol, tubo de ensayo, pinza de madera, pipeta graduada, matraz de fondo redondo, embudo de decantación,
-  Büchner y kitasato, refrigerante, cristalizador, aro, gradilla, mortero, escobillón, guantes, bata,
-  pinza de tres dedos, papel indicador y pictogramas).
+- `js/kit-visor.js` y `js/kit-visor-2.js`: piezas dibujadas para el visor (mechero, trípode, rejilla, pipeta
+  graduada, aro, escobillón, guantes, bata, pinza de tres dedos, papel indicador y pictogramas).
+- `js/kit-visor-3.js`: vidrio con pared gruesa, canto y reflejos (cristalizador, vidrio de reloj, embudo,
+  matraz de fondo redondo, embudo de decantación, Büchner y kitasato, refrigerante).
+- `js/kit-visor-4.js`: porcelana, madera y aparatos (cápsula, crisol, mortero, tubo de ensayo, pinza de
+  madera, gradilla, cronómetro de mano y gafas de seguridad).
 - `js/kit*.js` y `js/lab/`: piezas de la biblioteca de material de SimulaCiencia, las mismas de las prácticas
   (2 px = 1 mm, vista frontal, luz arriba a la izquierda).
 - El motor de idiomas y las estadísticas se cargan del almacén común `https://simulaciencia.es/simulacion-comun/v1/`.

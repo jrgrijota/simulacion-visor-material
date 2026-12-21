@@ -168,90 +168,16 @@
 
   /* ── Cápsula de porcelana ────────────────────────────────────────
      Ø 75 mm, 30 mm de alto, esmaltada por dentro y con pico.               */
-  K.capsula = function (p, o) {
-    o = o || {}; var gg = g(p), R = 75, h = 60, ry = 13, rb = 34;
-    sombraMesa(gg, 90);
-    // pie sin esmaltar
-    el('path', { d: 'M' + (-rb) + ' 0 L' + (-rb + 2) + ' -6 L' + (rb - 2) + ' -6 L' + rb + ' 0 Z', fill: 'url(#zBizcocho)' }, gg);
-    // cuerpo exterior
-    var ext = 'M' + (-R) + ' ' + (-h) + ' C' + (-R + 4) + ' -18 ' + (-rb - 8) + ' -6 ' + (-rb + 2) + ' -6 L' + (rb - 2) + ' -6 C' + (rb + 8) + ' -6 ' + (R - 4) + ' -18 ' + R + ' ' + (-h) + ' Z';
-    el('path', { d: ext, fill: 'url(#zPorcelana)', stroke: '#8f9ba4', 'stroke-width': .8 }, gg);
-    // interior visto por la boca
-    el('ellipse', { cx: 0, cy: -h, rx: R, ry: ry, fill: 'url(#zPorcelanaIn)', stroke: '#a8b3bb', 'stroke-width': 1 }, gg);
-    el('ellipse', { cx: 4, cy: -h + 3, rx: R - 16, ry: ry - 5, fill: '#c9d1d7', opacity: .55 }, gg);
-    if (o.residuo) el('ellipse', { cx: 4, cy: -h + 4, rx: 26, ry: 5, fill: '#e9f3fb', stroke: '#9fb6c8', 'stroke-width': .6 }, gg);
-    // pico a la izquierda
-    el('path', { d: 'M' + (-R + 2) + ' ' + (-h - 4) + ' Q' + (-R - 12) + ' ' + (-h - 3) + ' ' + (-R - 14) + ' ' + (-h + 1) + ' Q' + (-R - 8) + ' ' + (-h + 5) + ' ' + (-R + 4) + ' ' + (-h + 6), fill: '#f4f6f7', stroke: '#8f9ba4', 'stroke-width': .8 }, gg);
-    el('path', { d: 'M' + (-R + 10) + ' ' + (-h + 10) + ' C' + (-R + 12) + ' -24 ' + (-rb - 6) + ' -12 ' + (-rb + 4) + ' -10', fill: 'none', stroke: '#fff', 'stroke-width': 3, opacity: .9, 'stroke-linecap': 'round' }, gg);
-    return gg;
-  };
 
-  /* ── Crisol con tapa ───────────────────────────────────────────── */
-  K.crisol = function (p, o) {
-    o = o || {}; var gg = g(p), rt = 34, rb = 21, h = 80, ry = 6;
-    sombraMesa(gg, 52);
-    el('path', { d: 'M' + (-rt) + ' ' + (-h) + ' L' + (-rb) + ' -2 Q' + (-rb) + ' 0 ' + (-rb + 3) + ' 0 L' + (rb - 3) + ' 0 Q' + rb + ' 0 ' + rb + ' -2 L' + rt + ' ' + (-h) + ' Z', fill: 'url(#zPorcelana)', stroke: '#8f9ba4', 'stroke-width': .8 }, gg);
-    el('path', { d: 'M' + (-rb + 1) + ' -12 L' + (rb - 1) + ' -12 L' + rb + ' -2 Q' + rb + ' 0 ' + (rb - 3) + ' 0 L' + (-rb + 3) + ' 0 Q' + (-rb) + ' 0 ' + (-rb) + ' -2 Z', fill: 'url(#zBizcocho)', opacity: .9 }, gg);
-    el('line', { x1: -rt + 8, y1: -h + 6, x2: -rb + 6, y2: -16, stroke: '#fff', 'stroke-width': 3, opacity: .85, 'stroke-linecap': 'round' }, gg);
-    // tapa algo ladeada
-    var t = g(gg, { transform: 'translate(0,' + (-h) + ') rotate(' + (o.tapaGiro == null ? -6 : o.tapaGiro) + ')' });
-    el('ellipse', { cx: 0, cy: 0, rx: rt + 5, ry: ry, fill: '#cfd6db', stroke: '#8f9ba4', 'stroke-width': .8 }, t);
-    el('path', { d: 'M' + (-rt - 4) + ' -1 Q0 -13 ' + (rt + 4) + ' -1 Q0 6 ' + (-rt - 4) + ' -1 Z', fill: 'url(#zPorcelana)', stroke: '#8f9ba4', 'stroke-width': .8 }, t);
-    el('path', { d: 'M-8 -6 Q-8 -16 0 -16 Q8 -16 8 -6 Z', fill: 'url(#zPorcelana)', stroke: '#8f9ba4', 'stroke-width': .8 }, t);
-    el('path', { d: 'M' + (-rt + 2) + ' -3 Q-14 -9 -2 -10', fill: 'none', stroke: '#fff', 'stroke-width': 2.4, opacity: .9, 'stroke-linecap': 'round' }, t);
-    return gg;
-  };
 
   /* ── Tubo de ensayo ───────────────────────────────────────────────
      Ø 16 × 150 mm, fondo redondo y boca con reborde. o.liquido: mL (≈ 0-20),
      o.color: color del líquido. (0, 0): punto más bajo del fondo.             */
-  K.tuboEnsayo = function (p, o) {
-    o = o || {}; var gg = g(p), r = 16, L = 300, top = -L;
-    var perfil = 'M' + (-r) + ' ' + top + ' L' + (-r) + ' ' + (-r) + ' A' + r + ' ' + r + ' 0 0 0 ' + r + ' ' + (-r) + ' L' + r + ' ' + top;
-    el('path', { d: perfil + ' Z', fill: '#f6fafc', opacity: .45 }, gg);
-    var hL = (o.liquido || 0) * 11.5;                 // 1 mL ≈ 5,75 mm en un tubo de Ø 14,5 interior
-    if (hL > 0) {
-      var ri = r - 1.6, yl = -hL;
-      el('path', { d: 'M' + (-ri) + ' ' + yl + ' L' + (-ri) + ' ' + (-r) + ' A' + ri + ' ' + ri + ' 0 0 0 ' + ri + ' ' + (-r) + ' L' + ri + ' ' + yl + ' Q0 ' + (yl + 7) + ' ' + (-ri) + ' ' + yl + ' Z', fill: o.color || '#7fb6e6', opacity: .78 }, gg);
-      el('path', { d: 'M' + (-ri) + ' ' + yl + ' Q0 ' + (yl + 7) + ' ' + ri + ' ' + yl, fill: 'none', stroke: '#2b5a85', 'stroke-width': 1, opacity: .6 }, gg);
-      el('rect', { x: -ri, y: yl, width: ri * 2, height: hL - r, fill: 'url(#wLiq)', opacity: .5 }, gg);
-    }
-    el('path', { d: perfil, fill: 'none', stroke: '#33506a', 'stroke-width': 1.1 }, gg);
-    el('path', { d: perfil + ' Z', fill: 'url(#vTubo)', opacity: .9 }, gg);
-    // boca con reborde
-    el('ellipse', { cx: 0, cy: top, rx: r + 2.5, ry: 4, fill: '#f6fafc', 'fill-opacity': .35, stroke: '#33506a', 'stroke-width': 1.3 }, gg);
-    el('path', { d: 'M' + (-r - 2.5) + ' ' + top + ' L' + (-r - 2.5) + ' ' + (top + 5) + ' Q0 ' + (top + 11) + ' ' + (r + 2.5) + ' ' + (top + 5) + ' L' + (r + 2.5) + ' ' + top, fill: 'none', stroke: '#33506a', 'stroke-width': 1 }, gg);
-    el('rect', { x: -r + 4, y: top + 14, width: 3.4, height: L - 40, rx: 1.7, fill: '#fff', opacity: .85 }, gg);
-    el('path', { d: 'M' + (-r + 6) + ' ' + (-r + 2) + ' A' + (r - 6) + ' ' + (r - 6) + ' 0 0 0 ' + (-2) + ' ' + (-4), fill: 'none', stroke: '#fff', 'stroke-width': 2, opacity: .7 }, gg);
-    gg._top = top; return gg;
-  };
 
   /* ── Pinza de madera para tubos ───────────────────────────────────
      Dos listones de haya de 180 mm con muelle de alambre. Dibujada en
      horizontal con la boca (mordaza) a la izquierda en (0, 0).
      o.abierta: mm de apertura de la boca (0-16; 0). Para inclinarla, rotar el <g>. */
-  K.pinzaMadera = function (p, o) {
-    o = o || {}; var gg = g(p), L = 360, e = 11, ab = (o.abierta || 0) * 2;
-    // listón de arriba
-    var arriba = g(gg, { transform: 'rotate(' + (-ab / 6) + ' 250 0)' });
-    var listón = function (q, y, sup) {
-      el('path', { d: 'M0 ' + (y - e) + ' L' + L + ' ' + (y - e + 2) + ' Q' + (L + 6) + ' ' + (y) + ' ' + L + ' ' + (y + e - 2) + ' L0 ' + (y + e) + ' Z', fill: 'url(#zHaya)', stroke: '#6e4519', 'stroke-width': .9 }, q);
-      el('path', { d: 'M0 ' + (y - e) + ' L' + L + ' ' + (y - e + 2) + ' Q' + (L + 6) + ' ' + (y) + ' ' + L + ' ' + (y + e - 2) + ' L0 ' + (y + e) + ' Z', fill: '#000', filter: 'url(#zVeta)', opacity: .9 }, q);
-      el('line', { x1: 4, y1: y - e + 2, x2: L - 6, y2: y - e + 3.6, stroke: '#ffe8c2', 'stroke-width': 1.6, opacity: .75 }, q);
-      // muesca de la mordaza
-      el('path', { d: sup ? 'M8 ' + (y + e) + ' Q26 ' + (y + 1) + ' 44 ' + (y + e) : 'M8 ' + (y - e) + ' Q26 ' + (y - 1) + ' 44 ' + (y - e), fill: '#5a3814', opacity: .55 }, q);
-    };
-    listón(arriba, -e - 1, true);
-    listón(gg, e + 1, false);
-    // muelle de alambre de acero
-    var m = g(gg, { transform: 'translate(250,0)' });
-    el('ellipse', { cx: 0, cy: 0, rx: 9, ry: e * 2 + 6, fill: 'none', stroke: '#3d464d', 'stroke-width': 3.4 }, m);
-    el('ellipse', { cx: 0, cy: 0, rx: 9, ry: e * 2 + 6, fill: 'none', stroke: '#c4ccd2', 'stroke-width': 1.6 }, m);
-    el('path', { d: 'M8 ' + (-e * 2 - 2) + ' L80 ' + (-e * 2 + 1), stroke: '#3d464d', 'stroke-width': 3, fill: 'none' }, m);
-    el('path', { d: 'M8 ' + (e * 2 + 2) + ' L80 ' + (e * 2 - 1), stroke: '#3d464d', 'stroke-width': 3, fill: 'none' }, m);
-    el('path', { d: 'M8 ' + (-e * 2 - 3) + ' L80 ' + (-e * 2), stroke: '#c4ccd2', 'stroke-width': 1.2, fill: 'none' }, m);
-    return gg;
-  };
 
   /* ── Pipeta graduada de 10 mL (división 0,1 mL) ───────────────────
      Tubo recto de Ø 8 mm y 330 mm con punta cónica. (0, 0): la punta.        */
