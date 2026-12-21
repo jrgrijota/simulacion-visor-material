@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Material de laboratorio · Visor | SimulaCiencia</title>
+    <meta name="description" content="Visor del material de laboratorio de Física y Química para secundaria: 45 piezas ordenadas por su uso (medir volúmenes, calentar, separar mezclas…), con su función, cómo se usan, el error típico que hay que evitar y un montaje de ejemplo. Compara la precisión de los instrumentos de volumen y ponte a prueba.">
+    <link rel="canonical" id="canonical" href="https://simulaciencia.es/simulacion-visor-material/">
+    <script src="https://simulaciencia.es/simulacion-comun/v1/i18n.js"></script>
+    <link rel="stylesheet" href="css/laboratorio.css">
+    <link rel="stylesheet" href="css/visor.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="https://simulaciencia.es/simulacion-comun/v1/estadisticas.js" data-sim="sim-visor-material"></script>
+</head>
+<body data-tema="claro">
+<div class="app" id="app">
+  <header class="cabecera">
+    <span class="sello"><a class="sello-web" id="sello" href="https://simulaciencia.es/" target="_blank" rel="noopener" title="Más simulaciones en simulaciencia.es">
+      <svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4"><ellipse cx="32" cy="32" rx="26" ry="10"/><ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(-60 32 32)"/></g><circle cx="32" cy="32" r="5" fill="#00a6d6"/></svg><span>simulaciencia.es</span>
+    </a><i class="sello-sep" aria-hidden="true"></i><a class="sello-red" href="https://www.instagram.com/simulaciencia/" target="_blank" rel="noopener" aria-label="SimulaCiencia · Instagram"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg></a><a class="sello-red" href="https://bsky.app/profile/did:plc:bw7yiixsdd7rfz3o5ddm3gri" target="_blank" rel="noopener" aria-label="SimulaCiencia · Bluesky"><svg viewBox="0 0 600 530" width="17" height="17" aria-hidden="true" fill="currentColor"><path d="M135.7 44.3C202.4 94.4 274.1 195.9 300 249.5c25.9-53.6 97.6-155.1 164.3-205.2C512.5 8.1 590.6-19.9 590.6 69.1c0 17.8-10.2 149.2-16.2 170.5-20.8 74.2-96.4 93.1-163.7 81.6 117.6 20 147.5 86.3 82.9 152.6-122.7 125.9-176.4-31.6-190.1-72-2.5-7.4-3.7-10.9-3.7-7.9 0-3-1.2.5-3.7 7.9-13.7 40.4-67.4 197.9-190.1 72-64.6-66.3-34.7-132.6 82.9-152.6-67.3 11.5-142.9-7.4-163.7-81.6C19.6 218.3 9.4 86.9 9.4 69.1c0-89 78.1-61 126.3-24.8z"/></svg></a></span>
+    <h1>Material de laboratorio</h1>
+    <span class="etiq">Visor</span>
+    <button type="button" class="bot bot-prueba" id="btn-prueba" aria-pressed="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.3a2.9 2.9 0 1 1 3.9 2.7c-.7.3-1.1.9-1.1 1.6v.6"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg>
+      <span>Ponte a prueba</span>
+    </button>
+    <div class="esp"></div>
+    <div class="buscar" id="buscar">
+      <label class="caja-buscar"><span class="sr-only">Buscar una pieza</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" id="campo-buscar" placeholder="Buscar: bureta, mechero…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="resultados" aria-autocomplete="list"></label>
+      <ul class="resultados" id="resultados" role="listbox" aria-label="Piezas encontradas" hidden></ul>
+    </div>
+    <button type="button" class="ico" id="btn-ajustes" title="Ajustes" aria-label="Ajustes" aria-expanded="false" aria-controls="menu-ajustes">⚙</button>
+    <button type="button" class="ico" id="btn-pantalla" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
+    <div id="menu-ajustes" class="menu" hidden>
+      <p class="menu-titulo">Tema visual</p>
+      <div class="menu-temas" role="group" aria-label="Tema visual">
+        <button type="button" data-tema="claro" aria-pressed="true">Claro</button>
+        <button type="button" data-tema="oscuro" aria-pressed="false">Oscuro</button>
+        <button type="button" data-tema="contraste" aria-pressed="false">Alto contraste</button>
+      </div>
+      <hr>
+      <button type="button" class="menu-op" id="btn-enlace">Copiar enlace para clase</button>
+      <p class="menu-nota" id="nota-enlace">El enlace abre el visor en este estante y con esta pieza (o en «Ponte a prueba»).</p>
+    </div>
+  </header>
+  <main class="cuerpo-visor">
+    <nav class="rail" id="rail" aria-label="Estantes por su uso"></nav>
+    <section class="zona" id="zona" aria-label="Estante"></section>
+    <aside class="ficha" id="ficha" aria-label="Ficha de la pieza"></aside>
+  </main>
+</div>
+<div id="anuncio" class="sr-only" aria-live="polite"></div>
+<script src="js/lab/aparatos-ohm.js"></script>
+<script src="js/lab/balanza-disolucion.js"></script>
+<script src="js/lab/dinamometro-arquimedes.js"></script>
+<script src="js/lab/embudo-disolucion.js"></script>
+<script src="js/lab/espatula-disolucion.js"></script>
+<script src="js/lab/frasco-lavador-disolucion.js"></script>
+<script src="js/lab/frasco-reactivo-disolucion.js"></script>
+<script src="js/lab/gotero-disolucion.js"></script>
+<script src="js/lab/matraz-aforado-disolucion.js"></script>
+<script src="js/lab/nuez-hooke.js"></script>
+<script src="js/lab/probeta-densidad.js"></script>
+<script src="js/lab/varilla-disolucion.js"></script>
+<script src="js/lab/vaso-disolucion.js"></script>
+<script src="js/lab/vidrio-reloj-disolucion.js"></script>
+<script src="js/kit.js"></script>
+<script src="js/kit-calor.js"></script>
+<script src="js/kit-valoracion.js"></script>
+<script src="js/kit-val3.js"></script>
+<script src="js/kit-practica.js"></script>
+<script src="js/kit-visor.js"></script>
+<script src="js/kit-visor-2.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/visor.js"></script>
+</body>
+</html>
